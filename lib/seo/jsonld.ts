@@ -20,6 +20,17 @@ export function websiteJsonLd(): JsonLdObject {
 
 export function softwareApplicationJsonLd(app: App, category: Category): JsonLdObject {
   const url = absoluteUrl(`/apps/${category.slug}/${app.slug}`);
+  // Only tiers with a known numeric price become Offers. A tier priced in
+  // the store (a subscription, a one-time purchase) has no amount here, and
+  // publishing it as "0" would state a false price.
+  const offers = (app.pricing ?? [])
+    .filter((tier) => tier.amount !== undefined)
+    .map((tier) => ({
+      "@type": "Offer",
+      name: tier.tier,
+      price: tier.amount,
+      priceCurrency: "USD",
+    }));
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -33,16 +44,7 @@ export function softwareApplicationJsonLd(app: App, category: Category): JsonLdO
       name: SITE_NAME,
     },
     ...(app.icon ? { image: absoluteUrl(app.icon.src) } : {}),
-    ...(app.pricing && app.pricing.length > 0
-      ? {
-          offers: app.pricing.map((tier) => ({
-            "@type": "Offer",
-            name: tier.tier,
-            price: tier.price ?? "0",
-            priceCurrency: "USD",
-          })),
-        }
-      : {}),
+    ...(offers.length > 0 ? { offers } : {}),
   };
 }
 

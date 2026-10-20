@@ -165,7 +165,7 @@ export default async function AppPage({ params }: { params: Params }) {
           <div className="card privacy">
             <div>
               <span className="eyebrow">Privacy</span>
-              <h2>Built so your data stays yours.</h2>
+              <h2>Built to keep your data private.</h2>
             </div>
             <ul>
               {app.privacyHighlights.map((point) => (

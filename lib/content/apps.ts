@@ -1,10 +1,11 @@
 import { hours } from "@/content/apps/hours";
 import { mediasort } from "@/content/apps/mediasort";
+import { checkyn } from "@/content/apps/checkyn";
 import type { App } from "./types";
 
 // Add a new app by adding one entry here after creating its content file —
 // see architecture.md §4.1.
-const apps: App[] = [hours, mediasort];
+const apps: App[] = [hours, mediasort, checkyn];
 
 export function getAllApps(): App[] {
   return apps;
@@ -29,10 +30,10 @@ export interface WaitlistTarget {
 /** Apps that take waitlist signups, reduced to what the form needs (keeps legal text out of the client bundle). */
 export function getWaitlistTargets(): WaitlistTarget[] {
   return apps
-    .filter((app) => app.waitlistEnabled && app.support)
+    .filter((app) => app.waitlistEnabled)
     .map((app) => ({
       slug: app.slug,
       name: app.shortName ?? app.name,
-      contactEmail: app.support!.contactEmail,
+      contactEmail: app.contactEmail,
     }));
 }

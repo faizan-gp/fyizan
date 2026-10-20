@@ -29,7 +29,8 @@ export function WaitlistForm({
       setMessage("Enter a valid email address, like you@example.com.");
       return;
     }
-    const target = targets.find((t) => t.slug === choice) ?? targets[0];
+    const target = choice === "any" ? targets[0] : targets.find((t) => t.slug === choice);
+    if (!target) return;
     const what = choice === "any" ? "your apps" : target.name;
     const subject = `Notify me when ${what} launches`;
     const body = `Please add ${email} to the waitlist for ${what}.`;
@@ -37,7 +38,7 @@ export function WaitlistForm({
     window.location.href = `mailto:${target.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
-  if (targets.length === 0) return null;
+  if (targets.length === 0 || (only && !targets.some((t) => t.slug === only))) return null;
 
   return (
     <form className={`wl ${surface ? "on-surface" : "light"}`} onSubmit={submit} noValidate>

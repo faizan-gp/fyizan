@@ -18,10 +18,10 @@ export const metadata = buildMetadata({
 });
 
 const PRINCIPLES: { icon: IconName; title: string; text: string }[] = [
-  { icon: "ban", title: "No ads, ever", text: "No ad SDKs. No selling or sharing of your personal data. It's a rule, not a setting." },
-  { icon: "lock", title: "Private by default", text: "Photos, videos and income stay on your device. Sync is opt-in and encrypted." },
-  { icon: "device", title: "Works without an account", text: "Start using any app right away. The core features run on your phone." },
-  { icon: "tag", title: "Fair pricing", text: "A useful free tier first. Paid upgrades are clearly optional, and MediaSort is not a subscription." },
+  { icon: "ban", title: "No ads, ever", text: "No ads and no ad SDKs. Your personal data is never sold or passed to advertisers or data brokers. It's a rule, not a setting." },
+  { icon: "lock", title: "Private by default", text: "Each app collects only what it needs and says exactly what that is. Nothing personal is shared until you choose to share it." },
+  { icon: "device", title: "Accounts only when needed", text: "Life Hours and MediaSort work without one. Checkyn needs an account, because it connects two phones." },
+  { icon: "tag", title: "Fair pricing", text: "Every app has a free way to start. Prices are shown up front, and MediaSort is a one-time purchase, not a subscription." },
 ];
 
 const COUNT_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
@@ -47,8 +47,8 @@ export default function HomePage() {
               Everyday apps, <span className="grad">built to be useful.</span>
             </h1>
             <p className="lede">
-              A small collection of focused apps for your money and your phone. No ads, no account to get started, and
-              your data stays yours.
+              A small collection of focused apps for your money, your phone and your relationship. No ads, and every app
+              says plainly what it does with your data.
             </p>
             <div className="cta-row">
               <ButtonLink href="/apps" arrow>

@@ -9,7 +9,7 @@ export const SITE_NAME = "Faizan Gillani";
 export const SITE_TAGLINE = "Everyday apps for iOS and Android";
 
 export const SITE_DESCRIPTION =
-  "Focused daily-use apps for your money and your phone. No ads, no account to get started, and your data stays yours.";
+  "Focused daily-use apps for your money, your phone and your relationship. No ads, and every app says plainly what it does with your data.";
 
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE_URL).toString();

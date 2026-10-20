@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 export const metadata = buildMetadata({
   title: "Apps",
   description:
-    "Daily-use apps by Faizan Gillani for your money and your phone, organized by category. No ads, no account to start, and your data stays yours.",
+    "Daily-use apps by Faizan Gillani for your money, your phone and your relationship, organized by category. No ads, and every app says plainly what it does with your data.",
   path: "/apps",
 });
 
@@ -29,7 +29,7 @@ export default function AppsPage() {
             Apps for the way you <span className="grad">actually live.</span>
           </h1>
           <p className="lede">
-            Browse by category. Every app is built to work on your device first, with a free way to try it.
+            Browse by category. Every app has a free way to try it before you pay.
           </p>
           <AppCatalog categories={categories.map(({ slug, name }) => ({ slug, name }))} items={items} />
         </div>

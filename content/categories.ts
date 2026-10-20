@@ -19,4 +19,11 @@ export const categories: Category[] = [
       "Small, focused tools that take care of the everyday housekeeping on your phone — working entirely on-device, with no account required.",
     accentColor: "utility",
   },
+  {
+    slug: "couples",
+    name: "Couples & Relationships",
+    description:
+      "Private tools for two people, where everything is shared only with the one person you choose, and only when you choose to share it.",
+    accentColor: "couples",
+  },
 ];

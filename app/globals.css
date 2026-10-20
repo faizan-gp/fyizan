@@ -22,7 +22,7 @@
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
   --h-weight: 800; --h-track: -0.035em; --ds: 1;
   --grad-text: linear-gradient(90deg, var(--brand), var(--brand-2));
-  --accent-money: #2DB89A; --accent-utility: #D95F3E; --ok: #178A5B; --warn: #B7791F;
+  --accent-money: #2DB89A; --accent-utility: #D95F3E; --accent-couples: #7C4DE0; --ok: #178A5B; --warn: #B7791F;
   --nav-bg: rgba(246,245,253,.82);
 }
 :root[data-style="midnight"] {
@@ -139,7 +139,9 @@ p { margin: 0; }
 .principle p { color: var(--muted); font-size: 15px; }
 
 /* App cards */
-.app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+/* Fills the row for any app count: three across on wide screens, exactly two apps share the row, one column on phones. */
+.app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 26px; }
+@media (min-width: 681px) { .app-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .app-card { overflow: hidden; display: flex; flex-direction: column; color: inherit; transition: transform .2s; }
 .app-card:hover { transform: translateY(-4px); }
 :root[data-style="citrus"] .app-card:hover { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--ink); }

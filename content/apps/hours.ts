@@ -104,6 +104,7 @@ export const hours: App = {
   pricing: [
     {
       tier: "Free",
+      amount: "0",
       features: [
         "Unlimited items, photos, links and logged expenses",
         "Kept total and skip streak",
@@ -154,6 +155,7 @@ export const hours: App = {
     },
   ],
   waitlistEnabled: true,
+  contactEmail: CONTACT_EMAIL,
   accentColor: "money",
   updatedAt: "2026-09-07",
 

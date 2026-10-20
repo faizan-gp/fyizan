@@ -27,6 +27,8 @@ export interface Feature {
 export interface PricingTier {
   tier: string;
   price?: string;
+  /** Numeric price (e.g. "0") for structured data. Omit when the price is set in the store, so no Offer is published for the tier. */
+  amount?: string;
   /** Small pill beside the tier name, e.g. "Optional". */
   badge?: string;
   features: string[];
@@ -104,6 +106,8 @@ export interface App {
   waitlistEnabled?: boolean;
   /** Design token name — see design-system.md §2. */
   accentColor: string;
+  /** Where waitlist signups and questions go. */
+  contactEmail: string;
   /** ISO date. Drives sitemap lastModified. */
   updatedAt: string;
   /** Rendered at /apps/[category]/[app]/privacy when present. */

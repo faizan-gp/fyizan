@@ -104,6 +104,7 @@ export const mediasort: App = {
   pricing: [
     {
       tier: "Free trial",
+      amount: "0",
       features: [
         "5 videos moved to trash",
         "20 photos moved to trash",
@@ -172,6 +173,7 @@ export const mediasort: App = {
     },
   ],
   waitlistEnabled: true,
+  contactEmail: CONTACT_EMAIL,
   accentColor: "utility",
   updatedAt: "2026-10-06",
 
