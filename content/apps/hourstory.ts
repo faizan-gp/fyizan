@@ -150,6 +150,115 @@ export const hourstory: App = {
   contactEmail: CONTACT_EMAIL,
   updatedAt: "2026-12-02",
 
+  support: {
+    intro: [
+      "Answers to the most common HourStory questions are below. If yours isn't covered, email us and a person will reply, usually within 24 hours.",
+    ],
+    contactEmail: CONTACT_EMAIL,
+    includeInEmail:
+      "If something isn't working, include your phone model, your iOS version and the HourStory version (shown in Settings), plus what you tapped before it went wrong.",
+    topics: [
+      {
+        question: "What is HourStory?",
+        answer:
+          "A private journal for two. You and one paired partner share small moments through the day (a photo, a short video, a voice note or a few words) and see each other's day unfold hour by hour. There is no public feed and no way for strangers to find you.",
+      },
+      {
+        question: "How do I pair with my partner?",
+        answer:
+          "Every account has its own invite code. Share yours with your partner, or enter theirs. Pairing is one to one, so the person you pair with can't already be paired with someone else.",
+      },
+      {
+        question: "Is HourStory free?",
+        answer:
+          "Yes. Every feature is free, and posting is free and ad-free until you pair. Once you're paired, each moment you post is unlocked by a short video ad, unless either of you has Premium. Marking an hour \u201cnothing special\u201d never needs an ad.",
+      },
+      {
+        question: "Which platforms does HourStory support?",
+        answer: "iPhone and iPad, from the App Store.",
+      },
+      {
+        question: "What is a Snap?",
+        answer:
+          "A Snap is one moment tied to an hour of your day: a photo, a 5-second video, a voice note or a short note. Snaps appear on your shared timeline at the local hour they happened for the person who posted them.",
+      },
+      {
+        question: "What is Private mode?",
+        answer:
+          "Snaps you mark Private are visible only to you. Your partner never sees them, whether you're paired or not.",
+      },
+      {
+        question: "Who can see my Snaps and messages?",
+        answer:
+          "Only you and the one partner you're currently paired with. HourStory's backend security rules enforce this at the database level, not just in the app's screens.",
+      },
+      {
+        question: "What happens if I unpair from my partner?",
+        answer:
+          "You can unpair any time from Settings. Your former partner immediately loses access to anything you post afterward. Content you already shared is only fully removed if one of you deletes your account.",
+      },
+      {
+        question: "Is there a free trial of Premium?",
+        answer:
+          "When two partners pair, both get 3 days of full Premium. The yearly plan may also include a free trial, which is shown before you buy.",
+      },
+      {
+        question: "What Premium plans are there?",
+        answer:
+          "Yearly ($49.99 a year) and Monthly ($8.99 a month), both renewing automatically, and Lifetime ($99.99, paid once). Prices are set by the App Store for your region and currency.",
+      },
+      {
+        question: "Does my partner get Premium too?",
+        answer:
+          "Yes. If either of you has an active paid subscription, both accounts get Premium, with no ads, for as long as you stay paired and the subscription stays active.",
+      },
+      {
+        question: "How do I cancel my subscription?",
+        answer:
+          "Subscriptions are billed and managed by Apple. On iPhone, open Settings \u2192 your name \u2192 Subscriptions and cancel HourStory. Cancel at least 24 hours before the current period ends to stop the next renewal. You keep Premium until the end of the period you paid for.",
+      },
+      {
+        question: "How do refunds work?",
+        answer:
+          "Refunds follow Apple's policy and are requested from Apple. HourStory can't issue refunds directly.",
+      },
+      {
+        question: "What notifications does HourStory send?",
+        answer:
+          "If you allow notifications: a gentle hourly nudge, and alerts when your partner posts a Snap, reacts to one of yours or sends you a message. You can change or turn them off in Settings or in your phone's settings.",
+      },
+      {
+        question: "What is App Lock?",
+        answer:
+          "An optional lock that asks for Face ID, Touch ID or your passcode when you open HourStory. Your phone handles the check; HourStory never receives or stores biometric data.",
+      },
+      {
+        question: "I'm not getting notifications. What should I check?",
+        answer:
+          "Make sure notifications for HourStory are allowed in your phone's Settings, and that Focus or Do Not Disturb isn't silencing them. If they still don't arrive, sign out and back in, which registers your device again. If that doesn't help, email us.",
+      },
+      {
+        question: "What data does HourStory collect?",
+        answer:
+          "Your name and email, the Snaps and messages you create, your pairing details, your time-zone offset (so your partner's timeline lines up), a push-notification token and your subscription status. On the free plan, Google's ad SDK also receives device and ad information. The Privacy Policy lists everything.",
+      },
+      {
+        question: "Does HourStory sell my data?",
+        answer:
+          "No. Your data is never sold, never used to train third-party AI models, and your Snaps, messages and captions are never shared with advertisers. The only ads are the short video ads before posting on the free plan, and Premium removes them.",
+      },
+      {
+        question: "How do I delete my account?",
+        answer:
+          "In the app, open Settings \u2192 Delete Account. This permanently deletes every Snap you created (including its media), your profile and your shared chat thread, and unpairs you from your partner. It happens immediately and can't be undone.",
+      },
+      {
+        question: "How do I get a copy of my data?",
+        answer:
+          "Email " + CONTACT_EMAIL + " from the address on your account. We reply within the time the law requires, generally within 30 days.",
+      },
+    ],
+  },
   privacyPolicy: {
     "updatedAt": "2026-11-30",
     "intro": [
