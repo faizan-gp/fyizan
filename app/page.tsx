@@ -1,39 +1,69 @@
-import Image from "next/image";
-import Link from "next/link";
 import { ButtonLink } from "@/components/button-link";
-import { AppCard } from "@/components/app-card";
 import { Icon } from "@/components/icons";
 import { WaitlistForm } from "@/components/waitlist-form";
+import { RepositoryGrid } from "@/components/repository-grid";
+import { AppExplorer, type ExplorerApp } from "@/components/motion/app-explorer";
+import { Counter } from "@/components/motion/counter";
+import { HeroOrbit, type OrbitApp } from "@/components/motion/hero-orbit";
+import { Marquee } from "@/components/motion/marquee";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { SplitHeading } from "@/components/motion/split-heading";
 import { getAllApps, getWaitlistTargets } from "@/lib/content/apps";
-import { getCategory } from "@/lib/content/categories";
+import { getAllCategories, getCategory } from "@/lib/content/categories";
 import { STATUS_LABEL, platformList } from "@/lib/content/labels";
 import type { IconName } from "@/lib/content/types";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { accentVar } from "@/lib/theme";
 import { SITE_DESCRIPTION, SITE_TAGLINE } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: `Faizan Gillani — ${SITE_TAGLINE}`,
+  title: `Fyizan — ${SITE_TAGLINE}`,
   description: SITE_DESCRIPTION,
   path: "/",
 });
 
 const PRINCIPLES: { icon: IconName; title: string; text: string }[] = [
-  { icon: "ban", title: "No ads, ever", text: "No ads and no ad SDKs. Your personal data is never sold or passed to advertisers or data brokers. It's a rule, not a setting." },
-  { icon: "lock", title: "Private by default", text: "Each app collects only what it needs and says exactly what that is. Nothing personal is shared until you choose to share it." },
-  { icon: "device", title: "Accounts only when needed", text: "Life Hours and MediaSort work without one. Checkyn needs an account, because it connects two phones." },
-  { icon: "tag", title: "Fair pricing", text: "Every app has a free way to start. Prices are shown up front, and MediaSort is a one-time purchase, not a subscription." },
+  { icon: "shield", title: "Never sold", text: "Personal data is never sold to data brokers." },
+  { icon: "lock", title: "Private by default", text: "Each app collects only what it needs, and says so." },
+  { icon: "device", title: "Accounts when needed", text: "Solo apps work without one. Couples apps connect two phones." },
+  { icon: "tag", title: "Free to start", text: "Every product has a free way in, priced up front." },
 ];
-
-const COUNT_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
 export default function HomePage() {
   const apps = getAllApps();
-  const withShots = apps.filter((app) => app.screenshots?.length);
-  const posterApp = withShots.find((app) => app.screenshots![0].kind === "poster");
-  const phoneApp = withShots.find((app) => app.screenshots![0].kind === "phone");
-  const poster = posterApp?.screenshots![0];
-  const phone = phoneApp?.screenshots![0];
   const targets = getWaitlistTargets();
+  const href = (slug: string, cat: string) => `/apps/${cat}/${slug}`;
+
+  const orbit: OrbitApp[] = apps.map((app) => ({
+    slug: app.slug,
+    name: app.shortName ?? app.name,
+    href: href(app.slug, app.categorySlug),
+    icon: app.icon?.src,
+    accent: accentVar(app.accentColor),
+    category: getCategory(app.categorySlug)?.name ?? "",
+    spotlight: app.spotlight,
+  }));
+
+  const explorer: ExplorerApp[] = apps.map((app) => ({
+    slug: app.slug,
+    name: app.shortName ?? app.name,
+    href: href(app.slug, app.categorySlug),
+    icon: app.icon?.src,
+    accent: accentVar(app.accentColor),
+    highlights: app.highlights,
+    rows: [
+      { icon: "layers", label: "Category", value: getCategory(app.categorySlug)?.name ?? "" },
+      { icon: "device", label: "Platforms", value: platformList(app.platforms) },
+      { icon: "gauge", label: "Status", value: STATUS_LABEL[app.status] },
+      { icon: "tag", label: "Pricing", value: app.pricingModel },
+      { icon: "lock", label: "Your data", value: app.dataNote },
+      { icon: "ban", label: "Ads", value: app.ads ?? "None" },
+    ],
+  }));
+
+  const platforms = new Set(apps.flatMap((app) => app.platforms));
+  const live = apps.filter((app) => app.status === "live").length;
+  const ticker = apps.flatMap((app) => [app.shortName ?? app.name, ...app.highlights]);
 
   return (
     <div className="view">
@@ -41,170 +71,85 @@ export default function HomePage() {
         <div className="wrap hero-grid">
           <div>
             <span className="pill">
-              <Icon name="sparkles" /> Daily-use apps for iOS and Android
+              <Icon name="sparkles" /> The Fyizan repository
             </span>
-            <h1>
-              Everyday apps, <span className="grad">built to be useful.</span>
-            </h1>
-            <p className="lede">
-              A small collection of focused apps for your money, your phone and your relationship. No ads, and every app
-              says plainly what it does with your data.
-            </p>
-            <div className="cta-row">
-              <ButtonLink href="/apps" arrow>
-                Explore the apps
+            <SplitHeading parts={[{ text: "A repository of" }, { text: "digital products.", grad: true }]} />
+            <p className="lede fade-in">Focused apps for money, phones and relationships. Pick one up and look around.</p>
+            <div className="cta-row fade-in">
+              <ButtonLink href="#repository" arrow>
+                Browse the repository
               </ButtonLink>
               <ButtonLink href="#waitlist" variant="ghost">
                 Join a waitlist
               </ButtonLink>
             </div>
-            <div className="hero-facts">
-              <span><Icon name="ban" /> No ads</span>
-              <span><Icon name="lock" /> Private by default</span>
-              <span><Icon name="device" /> iOS and Android</span>
+            <div className="stats fade-in">
+              <Counter value={apps.length} label="products" />
+              <Counter value={getAllCategories().length} label="categories" />
+              <Counter value={platforms.size} label="platforms" />
+              <Counter value={live} label="live now" />
             </div>
           </div>
-
-          <div className="hero-art">
-            {poster && (
-              <div className="shot shot-a">
-                <Image src={poster.src} alt={poster.alt} width={1179} height={2556} sizes="(max-width: 960px) 45vw, 300px" priority />
-              </div>
-            )}
-            {phone && (
-              <div className="phone phone-b">
-                <Image src={phone.src} alt={phone.alt} width={1320} height={2868} sizes="(max-width: 960px) 40vw, 260px" priority />
-              </div>
-            )}
-            {[phoneApp, posterApp].map((app, index) =>
-              app?.icon ? (
-                <div key={app.slug} className={`float f${index + 1}`}>
-                  <div className="dot">
-                    <Image src={app.icon.src} alt="" width={76} height={76} />
-                  </div>
-                  <div>
-                    <b>{app.spotlight.title}</b>
-                    {app.spotlight.text}
-                  </div>
-                </div>
-              ) : null,
-            )}
-          </div>
+          <HeroOrbit apps={orbit} />
         </div>
       </section>
 
-      <section className="section tight">
-        <div className="wrap">
-          <div className="principles">
-            {PRINCIPLES.map((item) => (
-              <div key={item.title} className="card principle">
-                <div className="chip-ic">
-                  <Icon name={item.icon} />
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Marquee items={ticker} />
 
-      <section className="section" id="lineup">
+      <section className="section" id="repository">
         <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow">The lineup</span>
-            <h2>
-              {COUNT_WORDS[apps.length] ?? apps.length} {apps.length === 1 ? "app" : "apps"}, each doing one job well.
-            </h2>
-            <p className="lede">
-              Each app has its own page with screens, features, privacy details, pricing and answers to common questions.
-            </p>
-          </div>
-          <div className="app-grid">
-            {apps.map((app) => (
-              <AppCard key={app.slug} app={app} />
-            ))}
-          </div>
+          <Reveal className="sec-head">
+            <span className="eyebrow">The repository</span>
+            <h2>Every product, one shelf.</h2>
+          </Reveal>
+          <RepositoryGrid />
         </div>
       </section>
 
       <section className="section">
         <div className="wrap">
-          <div className="sec-head">
+          <Reveal className="sec-head">
             <span className="eyebrow">At a glance</span>
-            <h2>Compare the apps side by side.</h2>
-          </div>
-          <div className="card table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">
-                    <span className="sr">Detail</span>
-                  </th>
-                  {apps.map((app) => (
-                    <th key={app.slug} scope="col">
-                      <Link className="th-app" href={`/apps/${app.categorySlug}/${app.slug}`}>
-                        {app.icon && <Image src={app.icon.src} alt="" width={56} height={56} />}
-                        {app.shortName ?? app.name}
-                      </Link>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Category</th>
-                  {apps.map((app) => (
-                    <td key={app.slug}>{getCategory(app.categorySlug)?.name}</td>
-                  ))}
-                </tr>
-                <tr>
-                  <th scope="row">Platforms</th>
-                  {apps.map((app) => (
-                    <td key={app.slug}>{platformList(app.platforms)}</td>
-                  ))}
-                </tr>
-                <tr>
-                  <th scope="row">Status</th>
-                  {apps.map((app) => (
-                    <td key={app.slug}>{STATUS_LABEL[app.status]}</td>
-                  ))}
-                </tr>
-                <tr>
-                  <th scope="row">Pricing</th>
-                  {apps.map((app) => (
-                    <td key={app.slug}>{app.pricingModel}</td>
-                  ))}
-                </tr>
-                <tr>
-                  <th scope="row">Your data</th>
-                  {apps.map((app) => (
-                    <td key={app.slug}>{app.dataNote}</td>
-                  ))}
-                </tr>
-                <tr>
-                  <th scope="row">Ads</th>
-                  {apps.map((app) => (
-                    <td key={app.slug}>None</td>
-                  ))}
-                </tr>
-              </tbody>
-            </table>
-          </div>
+            <h2>Flip through the specs.</h2>
+          </Reveal>
+          <Reveal>
+            <AppExplorer apps={explorer} />
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section tight">
+        <div className="wrap">
+          <Reveal className="sec-head">
+            <span className="eyebrow">House rules</span>
+            <h2>Four promises every product keeps.</h2>
+          </Reveal>
+          <RevealGroup className="principles">
+            {PRINCIPLES.map((item, i) => (
+              <RevealItem key={item.title} className="card principle">
+                <div className="chip-ic orbit-ic" style={{ animationDelay: `${i * -1.5}s` }}>
+                  <Icon name={item.icon} />
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </RevealItem>
+            ))}
+          </RevealGroup>
         </div>
       </section>
 
       <section className="section" id="waitlist">
         <div className="wrap">
-          <div className="card cta">
+          <Reveal className="card cta">
             <div>
-              <h2>Be first when an app launches.</h2>
+              <h2>Be first when a product ships.</h2>
               <p>Pick an app and leave your email. You&rsquo;ll hear once, when it&rsquo;s available.</p>
             </div>
             <WaitlistForm targets={targets} />
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>
   );
 }
+

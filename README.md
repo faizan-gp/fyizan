@@ -1,6 +1,6 @@
-# Faizan Gillani — daily-use apps
+# Fyizan — daily-use apps
 
-A showcase site for the apps Faizan Gillani ships: focused iOS and Android apps for your money, your phone and your relationship. Built with Next.js (App Router), React and plain CSS design tokens.
+A showcase site for the apps Fyizan ships: focused iOS and Android apps for your money, your phone and your relationship. Built with Next.js (App Router), React and plain CSS design tokens.
 
 > This project uses a version of Next.js with breaking changes. Read the relevant guide in `node_modules/next/dist/docs/` before changing framework-level code (see `AGENTS.md`).
 

@@ -14,7 +14,7 @@ import type { App } from "@/lib/content/types";
 // bundle id (com.fyizan.checkyn) and its store name are Checkyn.
 
 const LEGAL_UPDATED = "2026-10-21";
-const CONTACT_EMAIL = "hyrax9562@outlook.com";
+const CONTACT_EMAIL = "support@fyizan.com";
 
 export const checkyn: App = {
   slug: "checkyn",

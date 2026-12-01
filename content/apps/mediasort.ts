@@ -10,7 +10,7 @@ import type { App } from "@/lib/content/types";
 // in-app Settings → Privacy screen and the store privacy declarations.
 
 const LEGAL_UPDATED = "2026-10-06";
-const CONTACT_EMAIL = "hyrax9562@outlook.com";
+const CONTACT_EMAIL = "support@fyizan.com";
 
 export const mediasort: App = {
   slug: "mediasort",

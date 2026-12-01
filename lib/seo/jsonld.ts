@@ -40,7 +40,7 @@ export function softwareApplicationJsonLd(app: App, category: Category): JsonLdO
     applicationCategory: category.name,
     operatingSystem: app.platforms.join(", "),
     creator: {
-      "@type": "Person",
+      "@type": "Organization",
       name: SITE_NAME,
     },
     ...(app.icon ? { image: absoluteUrl(app.icon.src) } : {}),

@@ -1,11 +1,12 @@
 import { hours } from "@/content/apps/hours";
 import { mediasort } from "@/content/apps/mediasort";
 import { checkyn } from "@/content/apps/checkyn";
+import { hourstory } from "@/content/apps/hourstory";
 import type { App } from "./types";
 
 // Add a new app by adding one entry here after creating its content file —
 // see architecture.md §4.1.
-const apps: App[] = [hours, mediasort, checkyn];
+const apps: App[] = [hours, mediasort, checkyn, hourstory];
 
 export function getAllApps(): App[] {
   return apps;

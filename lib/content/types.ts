@@ -94,6 +94,8 @@ export interface App {
   /** Comparison table: how the app is paid for, and what happens to your data. */
   pricingModel: string;
   dataNote: string;
+  /** What advertising, if any, the app shows. Omit for none. */
+  ads?: string;
   /** Section headings on the app page that are specific to this app. */
   headlines: { steps: string; pricing: string };
   loop: LoopStep[];

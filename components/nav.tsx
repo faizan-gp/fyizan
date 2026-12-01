@@ -12,9 +12,9 @@ export function Nav() {
   return (
     <header className="nav">
       <div className="wrap">
-        <Link className="brand" href="/" aria-label="Faizan Gillani, home">
+        <Link className="brand" href="/" aria-label="Fyizan, home">
           <LogoMark />
-          Faizan Gillani
+          Fyizan
         </Link>
         <NavLinks apps={apps} />
       </div>

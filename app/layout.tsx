@@ -14,6 +14,7 @@ import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { StyleSwitcher } from "@/components/style-switcher";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { JsonLd } from "@/components/json-ld";
 import { websiteJsonLd } from "@/lib/seo/jsonld";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
@@ -61,9 +62,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <JsonLd data={websiteJsonLd()} />
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
+        <MotionProvider>
+          <Nav />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionProvider>
         <StyleSwitcher />
       </body>
     </html>

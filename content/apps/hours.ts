@@ -9,7 +9,7 @@ import type { App } from "@/lib/content/types";
 // "hours" so existing links don't break.
 
 const LEGAL_UPDATED = "2026-09-07";
-const CONTACT_EMAIL = "hyrax9562@outlook.com";
+const CONTACT_EMAIL = "support@fyizan.com";
 
 export const hours: App = {
   slug: "hours",

@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import { AppCard } from "@/components/app-card";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { SplitHeading } from "@/components/motion/split-heading";
+import { Tilt } from "@/components/motion/tilt";
 import { JsonLd } from "@/components/json-ld";
 import { getAllCategories, getCategory } from "@/lib/content/categories";
 import { getAppsByCategory } from "@/lib/content/apps";
@@ -41,19 +44,21 @@ export default async function CategoryPage({ params }: { params: Params }) {
       <section className="hero" style={{ paddingBottom: 40 }}>
         <div className="wrap">
           <Breadcrumbs items={crumbs} />
-          <h1 style={{ fontSize: "calc(clamp(2.2rem, 4.8vw, 3.6rem) * var(--ds))", marginBlock: "22px 16px" }}>
-            {category.name}
-          </h1>
-          <p className="lede">{category.description}</p>
+          <SplitHeading className="page-h1" parts={[{ text: category.name }]} />
+          <p className="lede fade-in">{category.description}</p>
         </div>
       </section>
       <section className="section" style={{ paddingTop: 8 }}>
         <div className="wrap">
-          <div className="app-grid">
+          <RevealGroup className="app-grid">
             {apps.map((app) => (
-              <AppCard key={app.slug} app={app} />
+              <RevealItem key={app.slug}>
+                <Tilt>
+                  <AppCard app={app} />
+                </Tilt>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </section>
     </div>

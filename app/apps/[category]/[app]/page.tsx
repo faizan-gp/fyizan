@@ -7,6 +7,12 @@ import { Icon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { StatusPill } from "@/components/status-pill";
 import { WaitlistForm } from "@/components/waitlist-form";
+import { CheckList } from "@/components/motion/check-list";
+import { FaqAccordion } from "@/components/motion/faq-accordion";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { ScreenCarousel } from "@/components/motion/screen-carousel";
+import { StepTimeline } from "@/components/motion/step-timeline";
+import { Tilt } from "@/components/motion/tilt";
 import { getAllApps, getApp, getWaitlistTargets } from "@/lib/content/apps";
 import { getCategory } from "@/lib/content/categories";
 import { PLATFORM_LABEL, appAccentStyle, platformList } from "@/lib/content/labels";
@@ -82,17 +88,24 @@ export default async function AppPage({ params }: { params: Params }) {
                 {app.subtitle && <span className="pill plain">{category.name}</span>}
               </div>
               {app.waitlistEnabled && <WaitlistForm targets={targets} only={app.slug} surface />}
+              {app.storeLinks?.ios && (
+                <p>
+                  <a className="btn" href={app.storeLinks.ios} rel="noopener">
+                    Download on the App Store
+                  </a>
+                </p>
+              )}
             </div>
 
             <div className="d-art">
               <div className="blob" />
               {shots.length === 1 && shots[0].kind === "phone" && (
-                <div className="phone">
+                <div className="phone floaty">
                   <Image src={shots[0].src} alt={shots[0].alt} width={1320} height={2868} sizes="300px" priority />
                 </div>
               )}
               {shots.length > 1 && (
-                <div className="pair">
+                <div className="pair floaty">
                   {shots.slice(0, 2).map((shot, index) => (
                     <div key={shot.src} className={`shot p${index + 1}`}>
                       <Image src={shot.src} alt={shot.alt} width={1179} height={2556} sizes="(max-width: 960px) 45vw, 270px" priority />
@@ -107,93 +120,80 @@ export default async function AppPage({ params }: { params: Params }) {
 
       <section className="section">
         <div className="wrap">
-          <div className="sec-head">
+          <Reveal className="sec-head">
             <span className="eyebrow">How it works</span>
             <h2>{app.headlines.steps}</h2>
-          </div>
-          <ol className="steps" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-            {app.loop.map((step) => (
-              <li key={step.title} className="card step">
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </li>
-            ))}
-          </ol>
+          </Reveal>
+          <Reveal>
+            <StepTimeline steps={app.loop} shots={shots.map(({ src, alt }) => ({ src, alt }))} />
+          </Reveal>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap">
-          <div className="sec-head">
+          <Reveal className="sec-head">
             <span className="eyebrow">Features</span>
             <h2>Everything {name} does.</h2>
-          </div>
-          <div className="features">
+          </Reveal>
+          <RevealGroup className="features">
             {app.features.map((feature) => (
-              <div key={feature.title} className="card feature">
-                <div className="chip-ic">
-                  <Icon name={feature.icon} />
-                </div>
-                <h3>{feature.title}</h3>
-                <p>{feature.description}</p>
-              </div>
+              <RevealItem key={feature.title}>
+                <Tilt className="feature-tilt" max={6}>
+                  <div className="card feature">
+                    <div className="chip-ic wiggle">
+                      <Icon name={feature.icon} />
+                    </div>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.description}</p>
+                  </div>
+                </Tilt>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
       {shots.length > 1 && (
         <section className="section tight">
           <div className="wrap">
-            <div className="sec-head">
+            <Reveal className="sec-head">
               <span className="eyebrow">Screens</span>
-              <h2>See it in action.</h2>
-            </div>
-            <div className="gallery">
-              {shots.map((shot) => (
-                <div key={shot.src} className="shot">
-                  <Image src={shot.src} alt={shot.alt} width={1179} height={2556} sizes="300px" />
-                </div>
-              ))}
-            </div>
+              <h2>Drag through the screens.</h2>
+            </Reveal>
+            <ScreenCarousel shots={shots.map(({ src, alt }) => ({ src, alt }))} />
           </div>
         </section>
       )}
 
       <section className="section">
         <div className="wrap">
-          <div className="card privacy">
+          <Reveal className="card privacy">
             <div>
               <span className="eyebrow">Privacy</span>
               <h2>Built to keep your data private.</h2>
+              <div className="shield-pulse" aria-hidden="true">
+                <Icon name="shield" />
+              </div>
             </div>
-            <ul>
-              {app.privacyHighlights.map((point) => (
-                <li key={point}>
-                  <span className="tick">
-                    <Icon name="check" />
-                  </span>
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <CheckList items={app.privacyHighlights} />
+          </Reveal>
         </div>
       </section>
 
       {app.pricing && app.pricing.length > 0 && (
         <section className="section">
           <div className="wrap">
-            <div className="sec-head">
+            <Reveal className="sec-head">
               <span className="eyebrow">Pricing</span>
               <h2>{app.headlines.pricing}</h2>
-            </div>
-            <div className="tiers">
+            </Reveal>
+            <RevealGroup className="tiers">
               {app.pricing.map((tier, index) => {
                 const highlighted = app.pricing!.length > 1 && index === app.pricing!.length - 1;
                 const badge = tier.badge ?? tier.price;
                 return (
-                  <div key={tier.tier} className={`card tier ${highlighted ? "hl" : ""}`.trim()}>
+                  <RevealItem key={tier.tier} className={`card tier ${highlighted ? "hl" : ""}`.trim()}>
                     <h3>
                       {tier.tier}
                       {badge && <span className="pill">{badge}</span>}
@@ -206,28 +206,21 @@ export default async function AppPage({ params }: { params: Params }) {
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </RevealItem>
                 );
               })}
-            </div>
+            </RevealGroup>
           </div>
         </section>
       )}
 
       <section className="section">
         <div className="wrap">
-          <div className="sec-head">
+          <Reveal className="sec-head">
             <span className="eyebrow">Questions</span>
             <h2>Common questions.</h2>
-          </div>
-          <div className="faq">
-            {app.faq.map((item, index) => (
-              <details key={item.question} className="card" open={index === 0}>
-                <summary>{item.question}</summary>
-                <p>{item.answer}</p>
-              </details>
-            ))}
-          </div>
+          </Reveal>
+          <FaqAccordion items={app.faq} />
         </div>
       </section>
 
@@ -250,15 +243,19 @@ export default async function AppPage({ params }: { params: Params }) {
       {others.length > 0 && (
         <section className="section tight">
           <div className="wrap">
-            <div className="sec-head">
-              <span className="eyebrow">More apps</span>
-              <h2>Also in the lineup.</h2>
-            </div>
-            <div className="app-grid">
+            <Reveal className="sec-head">
+              <span className="eyebrow">More from the repository</span>
+              <h2>Keep browsing.</h2>
+            </Reveal>
+            <RevealGroup className="app-grid">
               {others.map((other) => (
-                <AppCard key={other.slug} app={other} />
+                <RevealItem key={other.slug}>
+                  <Tilt>
+                    <AppCard app={other} />
+                  </Tilt>
+                </RevealItem>
               ))}
-            </div>
+            </RevealGroup>
           </div>
         </section>
       )}

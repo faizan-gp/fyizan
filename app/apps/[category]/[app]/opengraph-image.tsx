@@ -51,7 +51,7 @@ export default async function Image({ params }: { params: Params }) {
               letterSpacing: 3,
             }}
           >
-            Faizan Gillani
+            Fyizan
           </div>
         </div>
         <div style={{ fontSize: 100, fontWeight: 800, marginTop: 24, letterSpacing: -3 }}>

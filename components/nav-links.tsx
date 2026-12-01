@@ -10,7 +10,7 @@ export function NavLinks({ apps }: { apps: { href: string; label: string }[] }) 
   return (
     <nav className="nav-links" aria-label="Primary">
       <Link href="/apps" aria-current={current(pathname === "/apps")}>
-        Apps
+        Repository
       </Link>
       {apps.map((app) => (
         <Link key={app.href} href={app.href} className="opt" aria-current={current(pathname.startsWith(app.href))}>

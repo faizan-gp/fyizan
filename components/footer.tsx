@@ -11,7 +11,7 @@ export function Footer() {
           {SITE_NAME}
         </Link>
         <nav aria-label="Footer">
-          <Link href="/apps">All apps</Link>
+          <Link href="/apps">Repository</Link>
           {apps.map((app) => (
             <Link key={app.slug} href={`/apps/${app.categorySlug}/${app.slug}`}>
               {app.shortName ?? app.name}

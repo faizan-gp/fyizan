@@ -4,12 +4,12 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://fyizan.com";
 
-export const SITE_NAME = "Faizan Gillani";
+export const SITE_NAME = "Fyizan";
 
-export const SITE_TAGLINE = "Everyday apps for iOS and Android";
+export const SITE_TAGLINE = "A repository of digital products";
 
 export const SITE_DESCRIPTION =
-  "Focused daily-use apps for your money, your phone and your relationship. No ads, and every app says plainly what it does with your data.";
+  "Fyizan is a growing repository of digital products: focused iOS and Android apps for money, phones and relationships, each with its screens, pricing and plain-language privacy details.";
 
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE_URL).toString();
