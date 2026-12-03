@@ -15,6 +15,7 @@ export function websiteJsonLd(): JsonLdObject {
     name: SITE_NAME,
     url: SITE_URL,
     description: SITE_DESCRIPTION,
+    image: absoluteUrl("/logo.png"),
   };
 }
 

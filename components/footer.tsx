@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoMark } from "./logo-mark";
 import { getAllApps } from "@/lib/content/apps";
 import { SITE_NAME } from "@/lib/site";
 
@@ -8,6 +9,7 @@ export function Footer() {
     <footer className="foot">
       <div className="wrap">
         <Link className="brand" href="/">
+          <LogoMark />
           {SITE_NAME}
         </Link>
         <nav aria-label="Footer">
