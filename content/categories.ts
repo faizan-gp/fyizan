@@ -26,4 +26,11 @@ export const categories: Category[] = [
       "Private tools for two people, where everything is shared only with the one person you choose, and only when you choose to share it.",
     accentColor: "couples",
   },
+  {
+    slug: "productivity",
+    name: "Journal & Productivity",
+    description:
+      "Apps for keeping hold of your days: what happened, what's left to do and what you want to come back to.",
+    accentColor: "productivity",
+  },
 ];

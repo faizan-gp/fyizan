@@ -74,7 +74,7 @@ export default function HomePage() {
               <Icon name="sparkles" /> The Fyizan repository
             </span>
             <SplitHeading parts={[{ text: "A repository of" }, { text: "digital products.", grad: true }]} />
-            <p className="lede fade-in">Focused apps for money, phones and relationships. Pick one up and look around.</p>
+            <p className="lede fade-in">Focused apps for money, phones, relationships and your day. Pick one up and look around.</p>
             <div className="cta-row fade-in">
               <ButtonLink href="#repository" arrow>
                 Browse the repository

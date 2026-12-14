@@ -9,7 +9,7 @@ export const SITE_NAME = "Fyizan";
 export const SITE_TAGLINE = "A repository of digital products";
 
 export const SITE_DESCRIPTION =
-  "Fyizan is a growing repository of digital products: focused iOS and Android apps for money, phones and relationships, each with its screens, pricing and plain-language privacy details.";
+  "Fyizan is a growing repository of digital products: focused iOS and Android apps for money, phones, relationships and daily life, each with its screens, pricing and plain-language privacy details.";
 
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE_URL).toString();

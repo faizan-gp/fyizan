@@ -22,7 +22,7 @@
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
   --h-weight: 800; --h-track: -0.035em; --ds: 1;
   --grad-text: linear-gradient(90deg, var(--brand), var(--brand-2));
-  --accent-money: #2DB89A; --accent-utility: #D95F3E; --accent-couples: #7C4DE0; --ok: #178A5B; --warn: #B7791F;
+  --accent-money: #2DB89A; --accent-utility: #D95F3E; --accent-couples: #7C4DE0; --accent-productivity: #4C6FE7; --ok: #178A5B; --warn: #B7791F;
   --nav-bg: rgba(246,245,253,.82);
 }
 :root[data-style="midnight"] {
@@ -278,9 +278,12 @@ tbody th { width: 24%; font-family: var(--font-body); font-size: 15px; font-weig
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-art { min-height: 520px; max-width: 560px; margin-inline: auto; width: 100%; }
 }
+/* The per-app links need about 900px beside the brand and button. */
+@media (max-width: 960px) {
+  .nav-links .opt { display: none; }
+}
 @media (max-width: 680px) {
   .app-grid, .tiers, .features, .principles, .steps { grid-template-columns: minmax(0, 1fr); }
-  .nav-links .opt { display: none; }
   .section { padding-block: 52px; }
   .hero { padding-block: 32px 48px; }
   .hero-art { min-height: 440px; }
